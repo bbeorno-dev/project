@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علاجك</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    h1 {
+      text-align: center;
+      color: #0066d6;
+      margin-bottom: 10px;
+    }
+    h2 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* الحل هنا */
+  resize: vertical;
+}
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0066d6, #00bcd4);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 25px;
+      background: #f1f8ff;
+      padding: 18px;
+      border-radius: 12px;
+      min-height: 60px;
+      border: 1px solid #cfe3ff;
+      white-space: pre-line;
+      color: #333;
+    }
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #444;
+      background: #fff3cd;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ffe69c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>علاجك</h1>
+    <h2>مشروع توعوي للأعراض البسيطة</h2>
+
+    <p>اكتب الأعراض (عربي أو إنجليزي)، والموقع هيقترح نصائح عامة للأعراض الخفيفة فقط.</p>
+
+    <textarea id="symptoms" placeholder="مثال: headache, constipation, fainting..."></textarea>
+    <button onclick="checkSymptoms()">اعرض الاقتراحات</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="note">
+      تنبيه مهم:
+      الموقع لا يغني عن الطبيب. الإغماء، ألم شديد، ضيق نفس، أو قيء مستمر — توجه للطوارئ فورًا.
+    </div>
+  </div>
+
+  <script>
+    function checkSymptoms() {
+      const text = document.getElementById("symptoms").value.trim();
+      const res = document.getElementById("result");
+
+      if (!text) {
+        res.textContent = "من فضلك اكتب الأعراض الأول";
+        return;
+      }
+
+      let output = "";
+      const lower = text.toLowerCase();
+
+      // أعراض إضافية (تم تصحيح السلاسل النصية باستخدام \n لتفادي أخطاء التنفيذ)
+      if (lower.includes("دوخه") || lower.includes("dizziness")) output += "• دوخة / Dizziness: اجلس وانهض ببطء + سوائل.\n";
+      if (lower.includes("غثيان") || lower.includes("nausea")) output += "• غثيان / Nausea: وجبات خفيفة + راحة.\n";
+      if (lower.includes("اسهال") || lower.includes("diarrhea")) output += "• إسهال / Diarrhea: سوائل وأملاح.\n";
+      if (lower.includes("الم")) output += "• ألم عام: راحة ومسكن بسيط إذا لزم.\n";
+      if (lower.includes("حرقان معده") || lower.includes("heartburn")) output += "• حرقان معدة: تجنب الحار والدسم.\n";
+      if (lower.includes("برد") || lower.includes("cold")) output += "• نزلة برد: سوائل دافئة وراحة.\n";
+      if (lower.includes("رشح") || lower.includes("runny nose")) output += "• رشح: سوائل ومحلول ملحي للأنف.\n";
+      if (lower.includes("التهاب حلق") || lower.includes("sore throat")) output += "• التهاب حلق: مشروبات دافئة.\n";
+      if (lower.includes("الم اسنان") || lower.includes("toothache")) output += "• ألم أسنان: مضمضة واستشارة طبيب أسنان.\n";
+      if (lower.includes("ضغط") || lower.includes("pressure")) output += "• ضغط: قياس الضغط والمتابعة.\n";
+      if (lower.includes("سكر") || lower.includes("diabetes")) output += "• أعراض سكر: قياس السكر فورًا.\n";
+      if (lower.includes("تشنج") || lower.includes("seizure")) output += "• تشنج: طوارئ فورية.\n";
+      if (lower.includes("ضيق نفس") || lower.includes("shortness of breath")) output += "• ضيق نفس: طوارئ.\n";
+      if (lower.includes("الم صدر") || lower.includes("chest pain")) output += "• ألم صدر: طوارئ فورية.\n";
+      if (lower.includes("حساسيه") || lower.includes("allergy")) output += "• حساسية: تجنب المسبب.\n";
+      if (lower.includes("طفح") || lower.includes("rash")) output += "• طفح جلدي: تهوية وتجنب الحك.\n";
+      if (lower.includes("ارهاق") || lower.includes("fatigue")) output += "• إرهاق: راحة ونوم كفاية.\n";
+      if (lower.includes("الم مفاصل") || lower.includes("joint pain")) output += "• ألم مفاصل: راحة وكمادات.\n";
+      if (lower.includes("انتفاخ") || lower.includes("bloating")) output += "• انتفاخ: أكل خفيف.\n";
+
+      if (lower.includes("صداع") || lower.includes("headache")) {
+        output += "• صداع / Headache: راحة + شرب مياه، ويمكن استخدام باراسيتامول.\n";
+      }
+
+      if (lower.includes("حراره") || lower.includes("fever")) {
+        output += "• حرارة / Fever: سوائل + باراسيتامول + تهوية المكان.\n";
+      }
+
+      if (lower.includes("كحه") || lower.includes("cough")) {
+        output += "• كحة / Cough: مشروبات دافئة + عسل، وشراب كحة خفيف.\n";
+      }
+
+      if (lower.includes("امساك") || lower.includes("constipation")) {
+        output += "• إمساك / Constipation: مياه كتير + ألياف + حركة بسيطة.\n";
+      }
+
+      if (lower.includes("ترجيع") || lower.includes("vomiting")) {
+        output += "• ترجيع / Vomiting: سوائل على فترات + راحة، لو استمر لازم دكتور.\n";
+      }
+
+      if (lower.includes("اغماء") || lower.includes("fainting") || lower.includes("syncope")) {
+        output += "إغماء / Fainting:\n";
+        output += "- خلّي المصاب يتمدّد وارفع رجليه قليلًا.\n";
+        output += "- فك أي ملابس ضيقة ووفّر هوا نضيف.\n";
+        output += "- ما تديش أكل أو شرب وهو فاقد الوعي.\n";
+        output += "- لو الإغماء طول أو تكرر — طوارئ فورًا.\n";
+      }
+
+      if (output === "") {
+        output = "الأعراض مش واضحة… يفضل توضيح أكتر أو استشارة طبيب.";
+      }
+
+      res.textContent = output;
+    }
+  </script>
+</body>
+</html>
